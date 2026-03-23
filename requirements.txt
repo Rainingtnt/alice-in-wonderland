@@ -3,3 +3,4 @@ os
 argparse
 spacy
 wget
+requests
