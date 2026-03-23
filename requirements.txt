@@ -1,0 +1,5 @@
+cmd
+os
+argparse
+spacy
+wget
