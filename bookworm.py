@@ -7,6 +7,7 @@ parser = argparse.ArgumentParser(prog="Bookworm", description="Ce programme perm
 parser.add_argument("--lexdiv", nargs=1, type=int, help="Cette commende permet de mesurer la richesse vocabulaire d'un livre.")
 parser.add_argument("--clean", nargs=1, type=int, help="Nettoie un livre et affiche un extrait.")
 parser.add_argument("--entities", nargs=1, type=int, help="Affiche les entités nommées du livre.")
+parser.add_argument("--topics", nargs=1, type=int, help="Affiche les mots-clés du livre.")
 args = parser.parse_args()
 
 def read_book(book_id):
@@ -59,7 +60,7 @@ def lexdiv(id_book):
     book_text = read_book(id_book)
     text_cleaned = clean_header_footer(book_text)
 
-    nlp = spacy.load("en_core_news_sm")
+    nlp = spacy.load("en_core_web_sm")
 
     doc = nlp(text_cleaned)
 
