@@ -8,6 +8,7 @@ parser.add_argument("--lexdiv", nargs=1, type=int, help="Cette commende permet d
 parser.add_argument("--clean", nargs=1, type=int, help="Nettoie un livre et affiche un extrait.")
 parser.add_argument("--entities", nargs=1, type=int, help="Affiche les entités nommées du livre.")
 parser.add_argument("--topics", nargs=1, type=int, help="Affiche les mots-clés du livre.")
+parser.add_argument("--summarize", nargs=1, type=int, help="Affiche un résumé du livre.")
 args = parser.parse_args()
 
 def read_book(book_id):
@@ -154,4 +155,7 @@ if args.topics:
     keywords = topics(book_id)
     print(keywords)
     
-        
+if args.summarize:
+    from summarizer import summarize
+    book_id = args.summarize[0]
+    print(summarize(book_id))

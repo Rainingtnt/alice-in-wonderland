@@ -1,6 +1,23 @@
 import re
 from collections import Counter
 
+BASIC_STOPWORDS = {
+    # articles & conjunctions
+    "the", "or", "but", "an", "a", "and",
+
+    # prepositions
+    "in", "on", "at", "to", "of", "for", "with", "by", "as", "into", "about",
+
+    # pronouns
+    "i", "you", "we", "he", "she", "they", "it", "them", "their", "his", "her",
+
+    # common verbs
+    "is", "are", "was", "were", "be", "been", "have", "has", "had",
+
+    # misc
+    "this", "that", "there", "then", "what", "when", "which", "who", "so", "if", "not", "all"
+}
+
 
 def cut_into_paragraphs(text):
     parts = re.split(r"\n\s*\n", text)
@@ -15,6 +32,8 @@ def paragraph_ok(p):
     if len(p) < 150:
         return False
     if len(p.split()) < 30:
+        return False
+    if p.lower().startswith("chapter"):
         return False
     return True
 
@@ -31,4 +50,22 @@ def summarize(id_book):
     if not paragraphs:
         return "Résumé indisponible."
 
-    return paragraphs[0]
+    words = extract_words(cleaned)
+    words = [w for w in words if w not in BASIC_STOPWORDS]
+    freq = Counter(words)
+
+    scored = []
+    for p in paragraphs:
+        p_words = extract_words(p)
+        p_words = [w for w in p_words if w not in BASIC_STOPWORDS]
+
+        if not p_words:
+            continue
+
+        score = sum(freq[w] for w in p_words)
+        scored.append((score, p))
+
+    top = sorted(scored, reverse=True)[:2]
+    summary = "\n\n".join(p for _, p in top)
+
+    return summary
