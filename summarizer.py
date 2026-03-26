@@ -3,16 +3,16 @@ from collections import Counter
 
 BASIC_STOPWORDS = {
     # articles & conjunctions
-    "the", "or", "but", "an", "a", "and",
+    "the", "or", "but", "an", "a", "and", "although", "because", "since",
 
     # prepositions
-    "in", "on", "at", "to", "of", "for", "with", "by", "as", "into", "about",
+    "in", "on", "at", "to", "of", "for", "with", "by", "as", "into", "about", "over",
 
     # pronouns
-    "i", "you", "we", "he", "she", "they", "it", "them", "their", "his", "her",
+    "i", "you", "we", "he", "she", "they", "it", "them", "their", "his", "her", "your",
 
     # common verbs
-    "is", "are", "was", "were", "be", "been", "have", "has", "had",
+    "is", "are", "was", "were", "be", "been", "have", "has", "had", "do", "does", "did",
 
     # misc
     "this", "that", "there", "then", "what", "when", "which", "who", "so", "if", "not", "all"
